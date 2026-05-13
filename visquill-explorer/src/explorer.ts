@@ -38,8 +38,8 @@ interface DemoManifest {
 }
 
 // DOM elements
-const list = document.getElementById('demo-list')!
-const homeButton = document.getElementById('home-button')!
+const list = document.getElementById('demo-list')
+const homeButton = document.getElementById('home-button')
 
 // Preview stages
 const previewStage = document.getElementById('preview-stage')!
@@ -275,6 +275,7 @@ async function loadPackage(pkg: PackageConfig) {
  * Build the sidebar with all package sections
  */
 function buildPackageSidebar() {
+  if (!list) return
   list.innerHTML = ''
 
   PACKAGES.filter(pkg => !pkg.isHome).forEach(pkg => {
@@ -312,14 +313,16 @@ function buildPackageSidebar() {
  */
 async function init() {
   try {
-    await loadHomePackage()
-    buildPackageSidebar()
-
-    homeButton.addEventListener('click', () => {
-      showHomeScreen()
-    })
-
-    await showHomeScreen()
+    // Skip home screen and load the first blueprint demo instead
+    const blueprintsPkg = PACKAGES.find(pkg => pkg.folder === 'blueprints')
+    if (blueprintsPkg) {
+      await loadPackage(blueprintsPkg)
+      const manifest = loadedPackages.get(blueprintsPkg.name)
+      if (manifest && manifest.demos.length > 0) {
+        const dataLensDemo = manifest.demos.find(d => d.slug.includes('data-lens')) || manifest.demos[0]
+        await loadDemo(dataLensDemo, blueprintsPkg.folder)
+      }
+    }
 
     const defaultPackage = PACKAGES.find(pkg => pkg.expandByDefault)
     if (defaultPackage) {

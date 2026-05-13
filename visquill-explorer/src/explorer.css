@@ -31,14 +31,7 @@
 
 /* ==================== Sidebar ==================== */
 .demo-viewer .sidebar {
-    width: 230px;
-    background: var(--panel);
-    border-right: 1px solid var(--border);
-    padding: 16px;
-    overflow-y: auto;
-    display: flex;
-    flex-direction: column;
-    flex-shrink: 0;
+    display: none;
 }
 
 .demo-viewer .sidebar h1 {
