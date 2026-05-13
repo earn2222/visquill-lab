@@ -14,41 +14,10 @@
   </aside>
 
   <main class="main">
-    <header class="header">
-      <div class="header-info">
-        <h2 id="title">Select a demo</h2>
-        <span id="category" class="category"></span>
-      </div>
-
-      <div class="tabs">
-        <button class="tab active" data-tab="both">Both</button>
-        <button class="tab" data-tab="preview">Canvas</button>
-        <button class="tab" data-tab="source">Source</button>
-      </div>
-    </header>
-
     <section class="content">
-      <!-- Preview-only panel -->
-      <div id="preview-panel" class="panel preview-panel">
+      <!-- Preview panel only -->
+      <div id="preview-panel" class="panel preview-panel active">
         <div class="preview-stage" id="preview-stage"></div>
-      </div>
-
-      <!-- Source-only panel -->
-      <div id="source-panel" class="panel source-panel">
-        <div class="source-wrapper">
-          <div class="file-tabs" id="file-tabs-source"></div>
-          <div class="source-container" id="source-container-source"></div>
-        </div>
-      </div>
-
-      <!-- Both panel (split view) -->
-      <div id="both-panel" class="panel both-panel active">
-        <div class="preview-stage" id="both-stage"></div>
-        <div class="resizer" id="resizer"></div>
-        <div class="source-wrapper">
-          <div class="file-tabs" id="file-tabs-both"></div>
-          <div class="source-container" id="source-container-both"></div>
-        </div>
       </div>
     </section>
   </main>

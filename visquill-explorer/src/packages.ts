@@ -21,17 +21,10 @@ export const PACKAGES: PackageConfig[] = [
         isHome: true
     },
     {
-        name: 'Concepts',
-        manifestFile: 'concepts.json',
-        folder: 'concepts',
-        expandByDefault: true,
-        categoryOrder: ['Basics', 'Reactions', 'Attachments',"Geometry", 'Animations', 'Lenses', "Maps"]
-    },
-    {
         name: 'Blueprints',
         manifestFile: 'blueprints.json',
         folder: 'blueprints',
-        expandByDefault: false,
+        expandByDefault: true,
         categoryOrder: ['Basics','Lenses', 'Utils']
     }
 ]

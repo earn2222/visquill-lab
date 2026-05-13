@@ -5,24 +5,15 @@ import path from 'path'
 
 export default defineConfig({
   plugins: [
-    demoScannerPlugin({
-      demosDir: path.resolve(__dirname, '../concepts/src'),
-      exclude: ['node_modules'],
-      outFile: "concepts.json"
-    }),
-    demoBundlerPlugin({
-      demosDir: path.resolve(__dirname, '../concepts/src'),
-      exclude: ['node_modules'],
-      outDir: 'dist/concepts'
-    }),
+
     demoScannerPlugin({
       demosDir: path.resolve(__dirname, '../blueprints/src'),
-      exclude: ['node_modules'],
+      exclude: ['node_modules', 'basics', 'lens-kit', 'utils'],
       outFile: "blueprints.json"
     }),
     demoBundlerPlugin({
       demosDir: path.resolve(__dirname, '../blueprints/src'),
-      exclude: ['node_modules'],
+      exclude: ['node_modules', 'basics', 'lens-kit', 'utils'],
       outDir: 'dist/blueprints'
     }),
     demoScannerPlugin({
@@ -40,7 +31,6 @@ export default defineConfig({
   resolve: {
     alias: {
       '@visquill/visquill-blueprints': path.resolve(__dirname, '../blueprints/src/index.ts'),
-      '/concepts': path.resolve(__dirname, '../concepts'),
       '/blueprints': path.resolve(__dirname, '../blueprints'),
       '/home-screen': path.resolve(__dirname, '../home-screen'),
     }

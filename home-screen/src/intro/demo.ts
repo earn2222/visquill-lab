@@ -1,22 +1,13 @@
-//@name Text Animation
-//@category Animations
+//@name Data Lens
+//@category Lenses
 
 import {VisQuill, Animate, Reactive, type RvgGroup} from "@visquill/visquill-gdk"
 import './styles.css'
 
 // ─── Configuration ──────────────────────────────────────────────────────────
 
-const strings = [
-    "Hello World!",
-    "This is VisQuill",
-    "A Graphics Development Kit",
-    "For Interactive and Animated",
-    "Data Visualizations",
-    "The lenses are interactive!"];
-
 /**
- * Creates an interactive text animation demonstration.
- * The text transitions sequentially through different strings when the button is clicked.
+ * Creates an interactive data-lens demonstration.
  *
  * @param div - The div element that will contain the graphic
  */
@@ -25,50 +16,8 @@ export function run(div: HTMLDivElement) {
     const canvas = rvg.layer("")
 
     const lensLayer = canvas.layer("data-lenses-")
-    const textLayer = canvas.layer("intro-")
 
-
-    const triggerAnimation = createLenses(lensLayer)
-    const index = createTextLayer()
-    Reactive.do([triggerAnimation],()=>{
-        index.value = 0
-    },false)
-
-
-    function createTextLayer(){
-        // ─── Build ──────────────────────────────────────────────────────────────
-
-        // Text label that displays the current string
-        const label = textLayer.text.labelAt("", [100, 100], "label")
-
-        // Reactive value to track the current string index (-1 means not started)
-        const currentIndex = textLayer.values.real(-1)
-        // Toggle value used to trigger the next animation in the sequence
-        const toggle = textLayer.values.bool()
-
-        // React to changes in currentIndex and animate the text to the next string
-        Reactive.do([currentIndex], () => {
-            Animate.text(label, strings[currentIndex.value], 100, {
-                onComplete: () => {
-                    // Toggle the boolean value after text animation completes
-                    // This triggers the next reactive block to advance the index
-                    Animate.setBool(toggle, !toggle.value, 500)
-                },
-                durationMode: "per-character",
-                deconstruction: "instantly"
-            })
-        }, false)
-
-        // React to toggle changes and increment the index if not at the end
-        Reactive.do([toggle], () => {
-            // Advance to next string if there are more strings to display
-            if (currentIndex.value < strings.length - 1) {
-                currentIndex.value += 1
-            }
-        }, false)
-
-        return currentIndex
-    }
+    createLenses(lensLayer)
 }
 
 

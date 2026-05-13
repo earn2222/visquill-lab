@@ -3,7 +3,7 @@
    ========================== */
 
 :root {
-    --source-panel-width: 600px;
+    --source-panel-width: 0px;
 }
 
 .demo-viewer {
@@ -211,30 +211,10 @@
     white-space: nowrap;
 }
 
-.demo-viewer .tabs {
-    display: flex;
-    gap: 8px;
-}
-
-.demo-viewer .tab {
-    background: none;
-    border: 1px solid var(--border);
-    color: var(--muted);
-    padding: 6px 12px;
-    border-radius: 6px;
-    cursor: pointer;
-}
-
-.demo-viewer .tab.active {
-    border-color: var(--accent);
-    color: var(--accent);
-    background: #e8f0fe;
-}
-
 /* ==================== Content Container ==================== */
 .demo-viewer .content {
     flex: 1;
-    padding: 16px;
+    padding: 0;
     min-height: 0;
     overflow: hidden;
 }
@@ -249,154 +229,15 @@
     display: flex;
 }
 
-/* Preview-only: single column with preview stage */
 .demo-viewer .panel.preview-panel {
     flex-direction: column;
-}
-
-/* Source-only: single column with source wrapper at full width */
-.demo-viewer .panel.source-panel {
-    flex-direction: column;
-}
-
-/* Both: two columns - preview grows, source fixed width */
-.demo-viewer .panel.both-panel {
-    gap: 0;
-    position: relative;
-}
-
-/* Resizer handle */
-.demo-viewer .resizer {
-    width: 8px;
-    cursor: col-resize;
-    background: transparent;
-    position: relative;
-    flex-shrink: 0;
-    user-select: none;
-}
-
-.demo-viewer .resizer:hover,
-.demo-viewer .resizer.resizing {
-    background: var(--border);
-}
-
-.demo-viewer .resizer::before {
-    content: '';
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 2px;
-    height: 40px;
-    background: var(--muted);
-    border-radius: 1px;
-    opacity: 0;
-    transition: opacity 0.2s;
-}
-
-.demo-viewer .resizer:hover::before,
-.demo-viewer .resizer.resizing::before {
-    opacity: 0.5;
 }
 
 /* ==================== Preview Stage ==================== */
 .demo-viewer .preview-stage {
     flex: 1;
     min-height: 0;
-    border-radius: 12px;
-    background: #fafbfc;
-    border: 1px solid var(--border);
-    overflow: hidden;
-}
-
-/* ==================== Source Wrapper ==================== */
-.demo-viewer .source-wrapper {
-    display: flex;
-    flex-direction: column;
-    min-height: 0;
-    flex: 1; /* Full width by default (source mode) */
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    background: var(--bg);
-    overflow: hidden;
-}
-
-/* In both mode, source wrapper has dynamic width */
-.demo-viewer .panel.both-panel .source-wrapper {
-    width: var(--source-panel-width);
-    flex: 0 0 var(--source-panel-width);
-    min-width: 200px;
-    max-width: 80%;
-}
-
-/* ==================== File Tabs ==================== */
-.demo-viewer .file-tabs {
-    display: flex;
-    gap: 4px;
-    padding: 12px 12px 8px 12px;
-    border-bottom: 1px solid var(--border);
-    flex-shrink: 0;
-    background: var(--bg);
-}
-
-.demo-viewer .file-tab {
-    background: none;
-    border: none;
-    color: var(--muted);
-    padding: 6px 12px;
-    border-radius: 6px;
-    cursor: pointer;
-    font-size: 13px;
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-}
-
-.demo-viewer .file-tab.active {
-    background: rgba(3, 102, 214, 0.15);
-    color: var(--accent);
-}
-
-/* ==================== Source Container ==================== */
-/* This is the scrollable area - clean container with no styling */
-.demo-viewer .source-container {
-    flex: 1;
-    min-height: 0;
-    overflow: auto;
-    padding: 12px;
-}
-
-/* ==================== Source Files ==================== */
-.demo-viewer .source-file {
-    display: none;
-}
-
-.demo-viewer .source-file.active {
-    display: block;
-}
-
-/* Code blocks - no border, the wrapper has it */
-.demo-viewer .source-file.code .code-block {
-    margin: 0;
-    padding: 16px;
-    border-radius: 8px;
-    background: #0b0d12;
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 13px;
-    line-height: 1.5;
-    min-height: 100%;
-}
-
-/* Markdown content - no border, the wrapper has it */
-.demo-viewer .markdown-content {
-    padding: 16px;
     background: transparent;
-    line-height: 1.6;
-}
-
-.demo-viewer .markdown-content code {
-    background: none;
-    padding: 2px 6px;
-    border-radius: 3px;
-    color: #24292e;
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 85%;
-}
+    border: none;
+    overflow: hidden;
+}

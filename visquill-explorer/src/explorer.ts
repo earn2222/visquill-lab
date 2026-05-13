@@ -1,8 +1,4 @@
 import './explorer.css'
-import Prism from 'prismjs'
-import 'prismjs/themes/prism-okaidia.css'
-import 'prismjs/components/prism-typescript'
-import 'prismjs/components/prism-css'
 import {PackageConfig, PACKAGES} from "./packages.ts";
 import {VisQuill} from "@visquill/visquill-gdk";
 
@@ -43,33 +39,14 @@ interface DemoManifest {
 
 // DOM elements
 const list = document.getElementById('demo-list')!
-const title = document.getElementById('title')!
-const category = document.getElementById('category')!
 const homeButton = document.getElementById('home-button')!
-
-// Panels
-const previewPanel = document.getElementById('preview-panel')!
-const sourcePanel = document.getElementById('source-panel')!
-const bothPanel = document.getElementById('both-panel')!
-
-// Resizer
-const resizer = document.getElementById('resizer')!
 
 // Preview stages
 const previewStage = document.getElementById('preview-stage')!
-const bothStage = document.getElementById('both-stage')!
-
-// Source components (two instances - one for source mode, one for both mode)
-const fileTabsSource = document.getElementById('file-tabs-source')!
-const sourceContainerSource = document.getElementById('source-container-source')!
-const fileTabsBoth = document.getElementById('file-tabs-both')!
-const sourceContainerBoth = document.getElementById('source-container-both')!
 
 // State
 let currentDemo: DemoFile | null = null
 let currentDemoModules = new Map<string, any>()
-let activeTab = 'both'
-let activeFileTabIndex = 0
 let currentStyleId: string | null = null
 
 const loadedPackages = new Map<string, DemoManifest>()
@@ -155,49 +132,6 @@ function buildPackageContent(pkg: PackageConfig, manifest: DemoManifest) {
  */
 async function loadDemo(demo: DemoFile, folder: string) {
   currentDemo = demo
-
-  title.textContent = demo.name
-  category.textContent = demo.category
-  activeFileTabIndex = 0
-
-  const files: { name: string; content: string; language: string; isMarkdown?: boolean }[] = []
-
-  if (demo.mdFile) {
-    files.push({
-      name: demo.mdFile.fileName,
-      content: demo.mdFile.html,
-      language: 'markdown',
-      isMarkdown: true
-    })
-  }
-
-  demo.tsFiles.forEach(tsFile => {
-    files.push({
-      name: tsFile.fileName,
-      content: tsFile.content,
-      language: 'typescript'
-    })
-  })
-
-  if (demo.cssFile) {
-    files.push({
-      name: demo.cssFile.fileName,
-      content: demo.cssFile.content,
-      language: 'css'
-    })
-  }
-
-  if (demo.scssFile) {
-    files.push({
-      name: demo.scssFile.fileName,
-      content: demo.scssFile.content,
-      language: 'css'
-    })
-  }
-
-  createFileTabs(fileTabsSource, sourceContainerSource, files)
-  createFileTabs(fileTabsBoth, sourceContainerBoth, files)
-
   await runDemo(demo, folder)
 }
 
@@ -208,7 +142,6 @@ async function runDemo(demo: DemoFile, folder: string) {
   VisQuill.disposeAll()
   try {
     previewStage.innerHTML = ''
-    bothStage.innerHTML = ''
     currentDemoModules.clear()
 
     // Load all TypeScript modules
@@ -250,18 +183,13 @@ async function runDemo(demo: DemoFile, folder: string) {
     }
 
     if (runMethod) {
-      if (activeTab === 'preview') {
-        runMethod(previewStage)
-      } else if (activeTab === 'both') {
-        runMethod(bothStage)
-      }
+      runMethod(previewStage)
     } else {
       console.warn('No run method found in any module')
     }
   } catch (error) {
     const message = `<div style="padding: 20px; color: #e53e3e;">Failed to load demo: ${error}</div>`
     previewStage.innerHTML = message
-    bothStage.innerHTML = message
     console.error('Failed to run demo:', error)
   }
 }
@@ -284,145 +212,6 @@ function injectCSS(slug: string, cssContent: string | null | undefined) {
   style.textContent = cssContent
   document.head.appendChild(style)
   currentStyleId = styleId
-}
-
-/**
- * Create file tabs and source displays
- */
-function createFileTabs(
-    tabsContainer: HTMLElement,
-    sourceContainer: HTMLElement,
-    files: { name: string; content: string; language: string; isMarkdown?: boolean }[]
-) {
-  tabsContainer.innerHTML = ''
-  sourceContainer.innerHTML = ''
-
-  if (files.length === 0) return
-
-  files.forEach((file, index) => {
-    const tab = document.createElement('button')
-    tab.className = 'file-tab' + (index === activeFileTabIndex ? ' active' : '')
-    tab.textContent = file.name
-    tab.onclick = () => {
-      activeFileTabIndex = index
-      syncFileTabSelection()
-    }
-    tabsContainer.appendChild(tab)
-
-    const sourceFile = document.createElement('div')
-    sourceFile.className = 'source-file' + (index === activeFileTabIndex ? ' active' : '')
-
-    if (file.isMarkdown) {
-      sourceFile.className += ' markdown-content'
-      sourceFile.innerHTML = file.content
-    } else {
-      sourceFile.className += ' code'
-      const pre = document.createElement('pre')
-      pre.className = 'code-block'
-      const code = document.createElement('code')
-      code.className = `language-${file.language}`
-      code.textContent = file.content
-      pre.appendChild(code)
-      sourceFile.appendChild(pre)
-      Prism.highlightElement(code)
-    }
-
-    sourceContainer.appendChild(sourceFile)
-  })
-}
-
-/**
- * Sync file tab selection across both source instances
- */
-function syncFileTabSelection() {
-  fileTabsSource.querySelectorAll('.file-tab').forEach((t, i) => {
-    t.classList.toggle('active', i === activeFileTabIndex)
-  })
-  sourceContainerSource.querySelectorAll('.source-file').forEach((f, i) => {
-    f.classList.toggle('active', i === activeFileTabIndex)
-  })
-  fileTabsBoth.querySelectorAll('.file-tab').forEach((t, i) => {
-    t.classList.toggle('active', i === activeFileTabIndex)
-  })
-  sourceContainerBoth.querySelectorAll('.source-file').forEach((f, i) => {
-    f.classList.toggle('active', i === activeFileTabIndex)
-  })
-}
-
-/**
- * Handle tab switching
- */
-document.querySelectorAll('.tab').forEach(tab => {
-  tab.addEventListener('click', async () => {
-    VisQuill.disposeAll()
-    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'))
-    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'))
-
-    tab.classList.add('active')
-    const mode = tab.getAttribute('data-tab')!
-    activeTab = mode
-
-    if (mode === 'preview') previewPanel.classList.add('active')
-    if (mode === 'source') sourcePanel.classList.add('active')
-    if (mode === 'both') bothPanel.classList.add('active')
-
-    if (currentDemo && currentDemoModules.size > 0 && (mode === 'preview' || mode === 'both')) {
-      let runMethod = null
-
-      if (currentDemo.hasDemoTs) {
-        const demoModule = currentDemoModules.get('demo.ts')
-        if (demoModule && typeof demoModule.run === 'function') {
-          runMethod = demoModule.run
-        }
-      }
-
-      if (!runMethod) {
-        for (const [, module] of currentDemoModules) {
-          if (typeof module.run === 'function') {
-            runMethod = module.run
-            break
-          }
-        }
-      }
-
-      if (runMethod) {
-        if (mode === 'preview') {
-          previewStage.innerHTML = ''
-          runMethod(previewStage)
-        } else if (mode === 'both') {
-          bothStage.innerHTML = ''
-          runMethod(bothStage)
-        }
-      }
-    }
-  })
-})
-
-/**
- * Setup resizer drag behaviour
- */
-function setupResizer() {
-  let isResizing = false
-
-  resizer.addEventListener('mousedown', () => {
-    isResizing = true
-    document.body.style.cursor = 'col-resize'
-    document.body.style.userSelect = 'none'
-  })
-
-  document.addEventListener('mousemove', (e) => {
-    if (!isResizing) return
-    const bothPanelRect = bothPanel.getBoundingClientRect()
-    const newSourceWidth = bothPanelRect.right - e.clientX
-    const clampedWidth = Math.max(200, Math.min(newSourceWidth, bothPanelRect.width * 0.8))
-    document.documentElement.style.setProperty('--source-panel-width', `${clampedWidth}px`)
-  })
-
-  document.addEventListener('mouseup', () => {
-    isResizing = false
-    document.body.style.cursor = ''
-    document.body.style.userSelect = ''
-  })
 }
 
 /**
@@ -452,9 +241,6 @@ async function showHomeScreen() {
 
   const homeDemo = manifest.demos[0]
   await loadDemo(homeDemo, homePkg.folder)
-
-  title.textContent = 'Welcome'
-  category.textContent = ''
 
   currentDemo = null
   currentDemoModules.clear()
@@ -528,7 +314,6 @@ async function init() {
   try {
     await loadHomePackage()
     buildPackageSidebar()
-    setupResizer()
 
     homeButton.addEventListener('click', () => {
       showHomeScreen()
